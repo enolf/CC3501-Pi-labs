@@ -5,7 +5,7 @@
 #include <sys/time.h>
 #include <iostream>
 
-using namep cv;
+using namespace cv;
 
 int main()
 {
