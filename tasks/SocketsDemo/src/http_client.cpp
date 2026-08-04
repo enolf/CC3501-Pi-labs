@@ -60,8 +60,8 @@ int main(int argc, char *argv[])
         return 1;
     }
 
-    string user = argv[1];
-    string msg = argv[2];
+    char user = argv[1];
+    char msg = argv[2];
 
     // Initialise the HTTP library
     CURL *curl = curl_easy_init();
