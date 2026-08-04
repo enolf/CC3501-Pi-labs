@@ -2,6 +2,7 @@
 #include <stdio.h>
 #include <fcntl.h>
 #include <string>
+#include <cstring>
 
 using namespace std;
 
