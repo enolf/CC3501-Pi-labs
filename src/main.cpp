@@ -1,5 +1,13 @@
 #include <opencv2/opencv.hpp>
 #include <sys/time.h>
+#include <opencv2/imgcodecs.hpp>
+#include <opencv2/highgui.hpp>
+#include <opencv2/imgproc.hpp>
+#include <iostream>
+
+using namespace cv;
+
+// Mat bgr_img, hsv_img;
 
 int main()
 {
@@ -11,15 +19,15 @@ int main()
         " ! video/x-raw, width=400, height=300" // can downsample the image after capturing
         " ! videoflip method=rotate-180" // remove this line if the image is upside-down
         " ! appsink drop=true max_buffers=2";
-    cv::VideoCapture cap(pipeline, cv::CAP_GSTREAMER);
+    VideoCapture cap(pipeline, CAP_GSTREAMER);
     if(!cap.isOpened()) {
         printf("Could not open camera.\n");
         return 1;
     }
 
     // Create the OpenCV window
-    cv::namedWindow("Camera", cv::WINDOW_AUTOSIZE);
-    cv::Mat frame;
+    namedWindow("Camera", WINDOW_AUTOSIZE);
+    Mat frame;
 
     // Measure the frame rate - initialise variables
     int frame_id = 0;
@@ -33,8 +41,8 @@ int main()
         }
 
         //show frame
-        cv::imshow("Camera", frame);
-        cv::waitKey(1);
+        imshow("Camera", frame);
+        waitKey(1);
 
         // Measure the frame rate
         frame_id++;
