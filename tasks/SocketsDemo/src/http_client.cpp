@@ -67,8 +67,8 @@ int main(int argc, char *argv[])
     CURL *curl = curl_easy_init();
     if (curl)
     {   
-        char *user_name = curl_easy_escape(curl, user, strlen(user.c_str()));
-        char *message = curl_easy_escape(curl, msg, strlen(msg.c_str()));
+        char *user_name = curl_easy_escape(curl, user, strlen(user));
+        char *message = curl_easy_escape(curl, msg, strlen(msg));
 
         string url_user = DOMAIN + F1 + user_name + F2 + message;
 
