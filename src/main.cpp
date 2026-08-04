@@ -35,13 +35,13 @@ int main()
 
     // Create a control window
 	namedWindow("Control", WINDOW_AUTOSIZE);
-	int iLowH = NULL;
+	int iLowH = 0;
 	int iHighH = 179;
 
-	int iLowS = NULL;
+	int iLowS = 0;
 	int iHighS = 255;
 
-	int iLowV = NULL;
+	int iLowV = 0;
 	int iHighV = 255;
 
     // Create trackbars in "Control" window
