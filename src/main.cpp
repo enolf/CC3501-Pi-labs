@@ -100,7 +100,7 @@ int main()
                 
                 double x = m.m10 / m.m00;
                 double y = m.m01 / m.m00;
-                printf("Threshold Mass (X, Y): %f, %f", x, y);
+                printf("Threshold Mass (X, Y): %f, %f\n", x, y);
             }
             // gettimeofday(&end, NULL);
             // double diff = end.tv_sec - start.tv_sec + (end.tv_usec - start.tv_usec)/1000000.0;
