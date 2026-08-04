@@ -30,7 +30,7 @@ int main()
     namedWindow("Camera", WINDOW_AUTOSIZE);
 
     // // Measure the frame rate - initialise variables
-    // int frame_id = 0;
+    int frame_id = 0;
     // timeval start, end;
     // gettimeofday(&start, NULL);
 
@@ -82,16 +82,6 @@ int main()
             Size(3,3))
         );
 
-        Moments m = moments(thresh_frame, true);
-        if (m.m00 > 0) {
-            // There were nonzero pixels in the threshold,
-            // i.e. we detected something.
-            // Calculate the x centre of mass:
-            
-            double x = m.m10 / m.m00;
-            double y = m.m01 / m.m00;
-            printf("Threshold Mass (X, Y): %f, %f", x, y);
-        }
 
         // Show the thresholded image
 		imshow("Thresholded", thresh_frame);
@@ -99,15 +89,25 @@ int main()
 		// Allow openCV to process GUI events
 		waitKey(100);
 
-        // // Measure the frame rate
-        // frame_id++;
-        // if (frame_id >= 30) {
-        //     gettimeofday(&end, NULL);
-        //     double diff = end.tv_sec - start.tv_sec + (end.tv_usec - start.tv_usec)/1000000.0;
-        //     printf("30 frames in %f seconds = %f FPS\n", diff, 30/diff);
-        //     frame_id = 0;
-        //     gettimeofday(&start, NULL);
-        // }
+        // Measure the frame rate
+        frame_id++;
+        if (frame_id >= 30) {
+            Moments m = moments(thresh_frame, true);
+            if (m.m00 > 0) {
+                // There were nonzero pixels in the threshold,
+                // i.e. we detected something.
+                // Calculate the x centre of mass:
+                
+                double x = m.m10 / m.m00;
+                double y = m.m01 / m.m00;
+                printf("Threshold Mass (X, Y): %f, %f", x, y);
+            }
+            // gettimeofday(&end, NULL);
+            // double diff = end.tv_sec - start.tv_sec + (end.tv_usec - start.tv_usec)/1000000.0;
+            // printf("30 frames in %f seconds = %f FPS\n", diff, 30/diff);
+            frame_id = 0;
+            // gettimeofday(&start, NULL);
+        }
     }
 
     // Free the camera 
