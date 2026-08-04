@@ -35,13 +35,13 @@ int main()
 
     // Create a control window
 	namedWindow("Control", WINDOW_AUTOSIZE);
-	int iLowH = 0;
+	int iLowH = NULL;
 	int iHighH = 179;
 
-	int iLowS = 0;
+	int iLowS = NULL;
 	int iHighS = 255;
 
-	int iLowV = 0;
+	int iLowV = NULL;
 	int iHighV = 255;
 
     // Create trackbars in "Control" window
@@ -55,22 +55,22 @@ int main()
 	createTrackbar("HighV", "Control", &iHighV, 255);
 
 	// Create the display windows
-    cvtColor(frame, hsv_frame, COLOR_BGR2HSV);
-
+    
 	namedWindow("Thresholded", WINDOW_AUTOSIZE);
-
+    
     for(;;) {
         if (!cap.read(frame)) {
             printf("Could not read a frame.\n");
             break;
         }
-
+        
         //show frame
         imshow("Camera", frame);
         waitKey(1);
-
+        
+        cvtColor(frame, hsv_frame, COLOR_BGR2HSV);
         Mat thresh_frame;
-		Mat display_frame = frame.clone(); // deep copy because we will modify it below
+		// Mat display_frame = frame.clone(); // deep copy because we will modify it below
 		// Threshold the image
 		inRange(hsv_frame, Scalar(iLowH, iLowS, iLowV), Scalar(iHighH, iHighS, iHighV), thresh_frame);
 
