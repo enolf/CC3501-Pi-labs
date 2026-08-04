@@ -3,7 +3,7 @@
 #include <fcntl.h>
 #include <string>
 
-using namespace std::string;
+using namespace std;
 
 // To call we use ./http_client google.com
 
