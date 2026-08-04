@@ -8,9 +8,9 @@ using namespace std;
 
 // To call we use ./http_client google.com
 
-#define DOMAIN "http://api.thingspeak.com/update?api_key=ZKE95ZURWV7DW8B0"
-#define F1 "&field1="
-#define F2 "&field2="
+const string DOMAIN = "http://api.thingspeak.com/update?api_key=ZKE95ZURWV7DW8B0";
+const string F1 = "&field1=";
+const string F2 = "&field2=";
 
 size_t http_callback(void *buffer, size_t sz, size_t nmemb, void *userp)
 {
