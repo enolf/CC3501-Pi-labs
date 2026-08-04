@@ -9,6 +9,7 @@ using namespace cv;
 
 Mat frame, hsv_frame;
 
+
 int main()
 {
     // Open the video camera.
@@ -73,6 +74,24 @@ int main()
 		// Mat display_frame = frame.clone(); // deep copy because we will modify it below
 		// Threshold the image
 		inRange(hsv_frame, Scalar(iLowH, iLowS, iLowV), Scalar(iHighH, iHighS, iHighV), thresh_frame);
+
+        morphologyEx(thresh_frame, // input
+            thresh_frame, // output
+            MORPH_CLOSE, // operation
+            getStructuringElement(MORPH_RECT,
+            Size(3,3))
+        );
+
+        Moments m = moments(thresh_frame, true);
+        if (m.m00 > 0) {
+            // There were nonzero pixels in the threshold,
+            // i.e. we detected something.
+            // Calculate the x centre of mass:
+            
+            double x = m.m10 / m.m00;
+            double y = m.m01 / m.m00;
+            printf("Threshold Mass (X, Y): %f, %f", x, y);
+        }
 
         // Show the thresholded image
 		imshow("Thresholded", thresh_frame);
