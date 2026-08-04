@@ -1,9 +1,9 @@
 #include <curl/curl.h>
 #include <stdio.h>
 #include <fcntl.h>
-#include <string.h>
+#include <string>
 
-using namespace std;
+using namespace std::string;
 
 // To call we use ./http_client google.com
 
@@ -59,15 +59,15 @@ int main(int argc, char *argv[])
         return 1;
     }
 
-    user = argv[1];
-    msg = argv[2];
+    string user = argv[1];
+    string msg = argv[2];
 
     // Initialise the HTTP library
     CURL *curl = curl_easy_init();
     if (curl)
     {   
-        char *user_name = curl_easy_escape(curl, user, 15);
-        char *message = curl_easy_escape(curl, msg, 15);
+        char *user_name = curl_easy_escape(curl, user, strlen(user));
+        char *message = curl_easy_escape(curl, msg, strlen(msg));
 
         string url_user = DOMAIN + F1 + user_name + F2 + message
 
