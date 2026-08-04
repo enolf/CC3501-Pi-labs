@@ -2,7 +2,6 @@
 #include <stdio.h>
 #include <fcntl.h>
 #include <string>
-#include <cstring>
 
 using namespace std;
 
@@ -67,19 +66,19 @@ int main(int argc, char *argv[])
     CURL *curl = curl_easy_init();
     if (curl)
     {   
-        char *user_name = curl_easy_escape(curl, user, strnlen(user));
-        char *message = curl_easy_escape(curl, msg, strnlen(msg));
+        char *user_name = curl_easy_escape(curl, user, strlen(user.c_str()));
+        char *message = curl_easy_escape(curl, msg, strlen(msg.c_str()));
 
-        string url_user = DOMAIN + F1 + user_name + F2 + message
+        string url_user = DOMAIN + F1 + user_name + F2 + message;
 
         curl_free(user_name);
         curl_free(message);
 
         // Set the callback function that will receive the actual data
-        curl_easy_setopt(curl, CURLOPT_WRITEFUNCTION, http_callback);
+        // curl_easy_setopt(curl, CURLOPT_WRITEFUNCTION, http_callback);
 
         // Configure the URL to load
-        curl_easy_setopt(curl, CURLOPT_URL, url_user);
+        curl_easy_setopt(curl, CURLOPT_URL, url_user.c_str());
 
         // Send the HTTP request
         CURLcode res = curl_easy_perform(curl);
